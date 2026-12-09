@@ -1,43 +1,48 @@
-# Robot-Gladiators
-## By: Innocent Ngoy
+# Robot Gladiators
 
-## Description
-Welcome to Robot Gladiators! This is an exciting browser-based game where you can create and customize your own robot gladiator and battle against other robots in the arena. Prepare for epic battles, earn rewards, and become the ultimate champion!
+A small browser game from my early learning days. You name a robot and fight three enemy robots in turn. Everything happens through browser pop-ups (prompt, confirm and alert boxes).
 
-## Features
-- Create your own robot gladiator with a unique name.
-- Upgrade your robot's attributes, such as health, attack power, and money.
-- Engage in turn-based battles against formidable opponents in the arena.
-- Earn money by winning battles and use it to purchase upgrades and items.
-- Choose strategic actions, including attacking, healing, or skipping a turn.
-- Fight multiple rounds, accumulating victories and rewards.
-- Save your progress locally, allowing you to resume the game at any time.
+Play it here: https://inongoy.github.io/Robot-Gladiators/
 
-## Technologies Used
-- HTML: Used for structuring the webpage and defining its elements.
-- CSS: Used for styling and visual presentation of the game.
-- JavaScript: Used for implementing the game logic and interactivity.
+## Why I built it
 
-## Getting Started
-To play Robot Gladiators, simply visit the Robot Gladiators webpage in your web browser. The game will load, and you can start your journey as a robot gladiator.
+It was an early JavaScript exercise, first committed in August 2022. I used it to learn loops, functions, objects and arrays.
 
-## Usage
-1. Upon loading the game, you will be prompted to enter a name for your robot gladiator.
-2. Customize your robot's attributes by allocating initial health, attack power, and money.
-3. Battle against various opponents in the arena, choosing actions strategically to defeat them.
-4. Earn money by winning battles and use it to upgrade your robot's attributes or purchase helpful items.
-5. Progress through multiple rounds, facing increasingly challenging opponents.
-6. Save your progress locally to continue playing the game from where you left off.
+## How the game works
 
-## Customization
-You can customize the Robot Gladiators game by modifying the HTML, CSS, and JavaScript code.
+- You enter a name for your robot. You start with 100 health, 10 attack and 10 money.
+- Each round you either FIGHT or SKIP. Skipping costs 10 money (it cannot go below 0).
+- Damage is random. Yours is between your attack minus 3 and your attack. Enemy damage works the same way.
+- Enemies start with 40 to 60 health. Winning a fight gives you 20 money.
+- After each fight you can visit the shop. REFILL gives 20 health for 7 money. UPGRADE gives 6 attack for 7 money. LEAVE exits the shop.
+- The enemies are Roborto, Amy Android and Robo Trumble. If you beat all three, your score is your money. If your health hits 0, the game ends.
+- At the end you can choose to play again.
 
-- HTML: Customize the structure and layout of the webpage by editing the HTML code.
-- CSS: Modify the styles in the CSS code to change the appearance and visual design of the game.
-- JavaScript: Customize the game logic, enemy attributes, or add additional features by editing the JavaScript code.
+## Built with
 
-## Contribution
-Contributions to the Robot Gladiators project are welcome. If you find any issues or have suggestions for improvements, feel free to open an issue or submit a pull request.
+HTML and JavaScript. There is no CSS and no libraries. My old README listed CSS, saving progress and picking starting stats, but none of those are in the code.
 
-## Deployed site
-deployed site <a href="https://inongoy.github.io/Robot-Gladiators/">here</a>.
+## Getting started
+
+Use the link above, or run it locally. There is nothing to install.
+
+```bash
+git clone https://github.com/Inongoy/Robot-Gladiators.git
+cd Robot-Gladiators
+```
+
+Then open `index.html` in a browser. The game starts as soon as the page loads, and game logs also show up in the browser console.
+
+## Project structure
+
+```
+index.html          loads the script
+assets/js/game.js   all of the game logic
+```
+
+## Known issues and next steps
+
+- The game uses `window.prompt` for everything, so it is not very friendly. A real page with buttons would be better.
+- The shop only accepts REFILL, UPGRADE or LEAVE in capitals or all lowercase. Anything else shows an error and asks again.
+- Progress is not saved.
+- Reloading the page restarts the game and asks for a name again.
